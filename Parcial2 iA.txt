@@ -1,0 +1,37 @@
+// 1)
+def filtrarProductos(productos: List[Producto], base: Double, minPrecios: Int): List[Producto] =
+  productos.filter { p =>
+    val tieneMinimo = p.precios.length >= minPrecios
+    val maxMayor = p.precios.max > base
+    tieneMinimo && maxMayor
+  }
+
+val filtrados = filtrarProductos(inventario, 20.0, 4)
+println(filtrados)
+
+// 2)
+def calcularPromediosTupla(productos: List[Producto]): List[(Producto, Double)] =
+  productos.map { p =>
+    val promedio = p.precios.sum / p.precios.length
+    (p, promedio)
+  }
+
+val promediosTupla = calcularPromediosTupla(filtrados)
+println(promediosTupla)
+
+// 3)
+def calcularPromediosObjeto(productos: List[Producto]): List[ProductoPromedio] =
+  productos.map { p =>
+    val promedio = p.precios.sum / p.precios.length
+    ProductoPromedio(p, promedio)
+  }
+
+val promediosObjeto = calcularPromediosObjeto(filtrados)
+println(promediosObjeto)
+
+// 4)
+def productoConMayorPromedio(lista: List[ProductoPromedio]): ProductoPromedio =
+  lista.maxBy(_.promedio)
+
+val mejorProducto = productoConMayorPromedio(promediosObjeto)
+println(mejorProducto)
